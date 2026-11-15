@@ -288,6 +288,7 @@
 		<li IfModActive="TheInfinityIQ.Halo.UNSC">ModPatches/Halo UNSC Weapon Pack</li>
 		<li IfModActive="Mlie.HaloRimworldPsychicPulseArmory">ModPatches/HALO Rimworld Psychic Pulse Armory</li>
 		<li IfModActive="PitchStone.HeavyMeleeWeapons, Mlie.HeavyMeleeWeapons">ModPatches/Heavy Melee Weapons</li>
+		<li IfModActive="HT.LUNARTIKA">ModPatches/Heavy Truck</li>
 		<li IfModActive="Bando.Heyrathehorned">ModPatches/Heyra the Horned</li>
 		<li IfModActive="zal.highcaliber">ModPatches/High Caliber</li>
 		<li IfModActive="Mlie.HighTechLaboratoryFacilities">ModPatches/High Tech Laboratory Facilities</li>
@@ -561,6 +562,7 @@
 		<li IfModActive="RimEffectRenegade.N7">ModPatches/Rim-Effect Renegade N7</li>
 		<li IfModActive="VexedTrees980.RimElvesBiotech">ModPatches/Rim-Elves</li>
 		<li IfModActive="VexedTrees980.RimUHiversI">ModPatches/Rim-Hivers!</li>
+		<li IfModActive="VexedTrees980.RimHiversBiotech">ModPatches/Rim-Hivers Biotech</li>
 		<li IfModActive="VexedTrees980.RimRobots">ModPatches/Rim-Robots!</li>
 		<li IfModActive="VexedTrees980.RimShek">ModPatches/Rim-Sheks!</li>
 		<li IfModActive="VexedTrees980.RimSkeletons">ModPatches/Rim-Skeletons</li>

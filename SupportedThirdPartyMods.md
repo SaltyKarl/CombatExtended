@@ -331,6 +331,7 @@ Halo - Rimworld Auxiliary Combat Armory	|
 HALO: UNSC Armoury |
 Halo UNSC Weapon Pack	|
 Heavy Melee Weapons |
+Heavy Truck |
 Heyra the Horned    |
 High Caliber	|
 High Tech Laboratory Facilities	|
@@ -550,6 +551,7 @@ Rimefeller	|
 Rim-Elves   |
 Rim-Gnoblins	|
 Rim-Hivers!	|
+Rim-Hivers! - Biotech |
 Rim Flood	|
 Rim-Robots_	|
 Rim-Shek	|

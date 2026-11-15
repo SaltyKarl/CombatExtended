@@ -109,8 +109,6 @@ public class Harmony_Compat_VanillaEventExpanded
             }
         }
 
-        // Guns come out of ThingMaker with a full magazine of FMJ already in them
-        // (CompAmmoUser.Initialize takes ammoTypes[0]), so this is only the spare mags part.
         public static void GiveSpareAmmo(Pawn pawn)
         {
             var gun = pawn?.equipment?.Primary;
@@ -125,7 +123,7 @@ public class Harmony_Compat_VanillaEventExpanded
                 return;
             }
 
-            // Skip if they have ammo
+            // Skip if already have ammo
             if (pawn.inventory.innerContainer.Any(thing => ammoUser.Props.ammoSet.ammoTypes.Any(link => link.ammo == thing.def)))
             {
                 return;
