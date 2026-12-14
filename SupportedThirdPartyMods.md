@@ -389,6 +389,7 @@ Martens - Nature's Most Adorable Assassins  |
 Mechadroids |
 Mechanized Armor Set    |
 Mechanitor Balance Tweaks      |
+[sbz] Mechanoid Bench   |
 Mechanoid Bench 2   |
 Mechanoid Bench 3   |
 Mechanoids Extraordinaire	|
@@ -481,6 +482,7 @@ Outland - Core    |
 Outland - Eastborn Empire    |
 Outland - Motz Coalition  |
 Outland - Redburn Pact  |
+Outland - Vathun Nobles |
 Palm Cats   |
 Pandora: Frontier Remake |
 Paniel the Automata |
@@ -500,6 +502,7 @@ pphhyy Sanguinary Animals   |
 Prestige Specialist Armours	|
 Prestige Vacsuit Set    |
 Progression Education    |
+Progression: Waste |
 Primitive Core |
 Primitive Workbenches |
 Prim's Hair |
@@ -527,6 +530,7 @@ ReBuild - Doors and Corners |
 Red Army (Continued) |
 Redcoat Apparel	|
 Recon Mechanoid |
+ReGrowth: Boiling |
 ReGrowth: Core |
 ReGrowth: Extinct Animals |
 ReGrowth: Wastelands |

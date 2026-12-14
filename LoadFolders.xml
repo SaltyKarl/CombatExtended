@@ -372,6 +372,7 @@
 		<li IfModActive="neronix17.mechadroids">ModPatches/Mechadroids</li>
 		<li IfModActive="JangoDsoul.Mechanized">ModPatches/Mechanized Armor Set</li>
 		<li IfModActive="Pal5k.MechanitorBalanceTweaks">ModPatches/Mechanitor Balance Tweaks</li>
+		<li IfModActive="sbz.MechanoidBench">ModPatches/Mechanoid Bench</li>
 		<li IfModActive="JGH.MechanoidBench2">ModPatches/Mechanoid Bench 2 JGH</li>
 		<li IfModActive="JGH.MechanoidBench3">ModPatches/Mechanoid Bench 3 JGH</li>
 		<li IfModActive="Mlie.MechanoidMasterBlaster">ModPatches/Mechanoid Master Blaster</li>
@@ -468,6 +469,7 @@
 		<li IfModActive="Neronix17.Outland.Genetics">ModPatches/Outland - Genetics</li>
 		<li IfModActive="Neronix17.Outland.MotzCoalition">ModPatches/Outland - Motz Coalition</li>
 		<li IfModActive="Neronix17.Outland.RedburnPact">ModPatches/Outland - Redburn Pact</li>
+		<li IfModActive="Neronix17.Outland.VathunNobles">ModPatches/Outland - Vathun Nobles</li>
 		<li IfModActive="riprusse.rfPalmCats">ModPatches/Palm Cats</li>
 		<li IfModActive="zawodroshen.pandora.frontier.remake">ModPatches/Pandora Frontier Remake</li>
 		<li IfModActive="AhnDemi.PanieltheAutomata">ModPatches/Paniel the Automata</li>
@@ -491,6 +493,7 @@
 		<li IfModActive="Kilo.PrestigeVacSet">ModPatches/Prestige Vacsuit Set</li>
 		<li IfModActive="PrestigePhoenix.maltum">ModPatches/Prestige Specialist Armor</li>
 		<li IfModActive="ferny.ProgressionEducation">ModPatches/Progression Education</li>
+		<li IfModActiveAll="ferny.progressionwaste,OskarPotocki.VanillaVehiclesExpanded">ModPatches/Progression Waste</li>
 		<li IfModActive="PrimitiveCore.velcroboy333, zal.primitivecore">ModPatches/Primitive Core</li>
 		<li IfModActive="primitiveproduction.velcroboy333, zal.primitiveproduction">ModPatches/Primitive Workbenches</li>
 		<li IfModActive="Loopus.PrimHairs">ModPatches/Prim's Hair</li>
@@ -531,6 +534,7 @@
 		<li IfModActive="SG.Ratkin">ModPatches/Ratkin Xenotype</li>
 		<li IfModActive="JangoDsoul.Ratnik3">ModPatches/Ratnik-3 Prototype Armor</li>
 		<li IfModActive="ReBuild.COTR.DoorsAndCorners">ModPatches/ReBuild - Doors and Corners</li>
+		<li IfModActive="ReGrowth.BOTR.BoilingForest">ModPatches/ReGrowth - Boiling</li>
 		<li IfModActive="ReGrowth.BOTR.Core">ModPatches/ReGrowth - Core</li>
 		<li IfModActive="ReGrowth.BOTR.ExtinctAnimalsPack">ModPatches/ReGrowth - Extinct Animals</li>
 		<li IfModActive="ReGrowth.BOTR.Wastelands">ModPatches/ReGrowth - Wastelands</li>
