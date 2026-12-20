@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- ========== Razorbarb ========== -->
+	<!-- Razorbarb deals Cut damage with Weapon=null and Instigator=plant, which CE treats as
+	     normal armored damage. With vanilla armorPenetration 0 every piece of CE armor has
+	     armor > pen and deflects it; CE's deflection conversion then hits its weaponless/non-melee
+	     fallback (warning log + default AP 50), producing weird blunt damage. Use CE-scale
+	     penetration slightly above standard CE armor (~12-20 sharp) so hits are not deflected
+	     while armor still reduces damage via (pen - armor) / pen. Placeholder values. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Rimsenal_Plant_Razorbarb"]/modExtensions/li[@Class="Rimsenal.Plants.RazorbarbExtension"]/damageAmount</xpath>
+		<value>
+			<damageAmount>2</damageAmount>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Rimsenal_Plant_Razorbarb"]/modExtensions/li[@Class="Rimsenal.Plants.RazorbarbExtension"]/armorPenetration</xpath>
+		<value>
+			<armorPenetration>5</armorPenetration>
+		</value>
+	</Operation>
+</Patch>
