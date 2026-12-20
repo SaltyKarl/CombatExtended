@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
+
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[@Name="VGE_BaseInsect"]</xpath>
+		<value>
+			<li Class="CombatExtended.RacePropertiesExtensionCE">
+				<bodyShape>QuadrupedLow</bodyShape>
+			</li>
+		</value>
+	</Operation>
+
 	<!-- Exoworm -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="VGE_Exoworm"]/statBases/MoveSpeed</xpath>
@@ -77,7 +87,6 @@
 	</Operation>
 
 	<!-- Exopede -->
-	
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="VGE_Exoleech"]</xpath>
 		<value>
@@ -139,7 +148,6 @@
 	</Operation>
 
 	<!-- Exopedes are pretty heavily armored and their description even mentions this, so they get about double what a spelopede gets -->
-
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="VGE_Exopede"]/statBases/ArmorRating_Sharp</xpath>
 		<value>
@@ -178,7 +186,6 @@
 	</Operation>
 	
 	<!-- Exoleech -->
-	
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="VGE_Exoleech"]</xpath>
 		<value>
@@ -267,7 +274,6 @@
 
 	<!-- Nullipede -->
 	<!-- This insect is basically a boss encounter so it can pretty strong -->
-	
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="VFEI2_Nullipede"]</xpath>
 		<value>
@@ -312,7 +318,7 @@
 					<cooldownTime>2.48</cooldownTime>
 					<linkedBodyPartsGroup>VGE_TailAttackTool</linkedBodyPartsGroup>
 					<armorPenetrationBlunt>60</armorPenetrationBlunt>
-			        <surpriseAttack>
+					<surpriseAttack>
 						<extraMeleeDamages>
 							<li>
 							<def>Stun</def>
@@ -337,7 +343,6 @@
 			</tools>
 		</value>
 	</Operation>
-
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="VFEI2_Nullipede"]/statBases/ArmorRating_Sharp</xpath>
@@ -376,7 +381,7 @@
 		</value>
 	</Operation>
 
-    <Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="VFEI2_Nullipede"]</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGE2Compat.PawnBurnOnly</thingClass>

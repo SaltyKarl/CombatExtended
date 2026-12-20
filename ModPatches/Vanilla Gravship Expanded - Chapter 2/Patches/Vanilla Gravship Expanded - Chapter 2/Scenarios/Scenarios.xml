@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
+
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ScenarioDef[defName="VGE_TheGravship"]/scenario/parts</xpath>
 		<value>
 			<li Class="ScenPart_StartingThing_Defined">
 				<def>StartingThing_Defined</def>
-				<thingDef>Ammo_RifleIntermediate_FMJ</thingDef>
+				<thingDef>Ammo_556x45mmNATO_FMJ</thingDef>
 				<count>600</count>
 			</li>
 			<li Class="ScenPart_StartingThing_Defined">
@@ -21,4 +22,5 @@
 			</li>
 		</value>
 	</Operation>
+
 </Patch>

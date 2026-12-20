@@ -3,18 +3,14 @@
 	<!-- Patch Targeting terminal -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_TargetingTerminal"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_TargetingTerminal"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_TargetingTerminalCE</thingClass>
 		</value>
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_GunnerSubpersonaCore" or
-				defName = "VGE_OperatorSubpersonaCore"
-			]/thingClass
+		<xpath>Defs/ThingDef[defName="VGE_GunnerSubpersonaCore" or defName="VGE_OperatorSubpersonaCore"]/thingClass
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_AutonomousTargetingCE</thingClass>
@@ -24,28 +20,28 @@
 	<!-- VGE Ammo Box -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AmmoBox_GaussShell"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AmmoBox_GaussShell"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Building_AutoLoaderCE</thingClass>
 		</value>
 	</Operation>
 
-    <Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AmmoBox_GaussShell"]/drawerType</xpath>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="VGE_AmmoBox_GaussShell"]/drawerType</xpath>
 		<value>
 			<drawerType>MapMeshAndRealTime</drawerType>
 		</value>
 	</Operation>	
 
-    <Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName = "VGE_AmmoBox_GaussShell"]</xpath>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="VGE_AmmoBox_GaussShell"]</xpath>
 		<value>
-            <tickerType>Normal</tickerType>
-            <comps>
+			<tickerType>Normal</tickerType>
+			<comps>
 				<li Class="CombatExtended.CompProperties_AmmoUser">
-                    <magazineSize>15</magazineSize>
-                    <reloadTime>7.8</reloadTime>
-                    <ammoSet>AmmoSet_155mmHowitzerShell</ammoSet>
+					<magazineSize>15</magazineSize>
+					<reloadTime>7.8</reloadTime>
+					<ammoSet>AmmoSet_155mmHowitzerShell</ammoSet>
 				</li>
 			</comps>
 		</value>

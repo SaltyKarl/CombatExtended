@@ -1,56 +1,48 @@
 <Patch>
 	<!-- === Patch Buildings === -->
 	<!-- Remove box refuel comps and fuel comp -->
-    <Operation Class="PatchOperationRemove">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_GaussGun"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_BoxRefuel" or
-				@Class = "CompProperties_Refuelable"
-			]
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="VGE_GaussGun"]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_BoxRefuel" or@Class="CompProperties_Refuelable"]
 		</xpath>
 	</Operation>
 	
 	<!-- Replace world artillery -->
-    <Operation Class="PatchOperationAttributeSet">
+	<Operation Class="PatchOperationAttributeSet">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_GaussGun" or
-				defName = "VGE_JavelinPod" or
-				defName = "VGE_AnticraftCaster"
-			]/comps/li[
-				@Class = "VanillaGravshipExpanded.CompProperties_WorldArtillery"
-			]
+				defName="VGE_GaussGun" or
+				defName="VGE_JavelinPod" or
+				defName="VGE_AnticraftCaster"
+			]/comps/li[@Class="VanillaGravshipExpanded.CompProperties_WorldArtillery"]
 		</xpath>
 		<attribute>Class</attribute>
 		<value>CombatExtended.Compatibility.VGECompat.CompProperties_WorldArtilleryCE</value>
 	</Operation>
 
 	<!-- Add OrbitalTurretExtension to guns -->
-    <Operation Class="PatchOperationAddModExtension">
+	<Operation Class="PatchOperationAddModExtension">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_Gun_GaussGun" or
-				defName = "VGE_Gun_JavelinPod" or
-				defName = "VGE_Gun_AnticraftCaster"
+				defName="VGE_Gun_GaussGun" or
+				defName="VGE_Gun_JavelinPod" or
+				defName="VGE_Gun_AnticraftCaster"
 			]
 		</xpath>
 		<value>
 			<li Class="CombatExtended.OrbitalTurretExtension">
-                <interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
-                <isMarkMandatory>false</isMarkMandatory>
+				<interLayerPrecisionBonusFactor>20</interLayerPrecisionBonusFactor>
+				<isMarkMandatory>false</isMarkMandatory>
 				<cannotLaunchThroughRoof>false</cannotLaunchThroughRoof>
-            </li>
+			</li>
 		</value>
 	</Operation>
 
 	<!-- Remove all verbs -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>Defs/ThingDef[
-			defName = "VGE_Gun_GaussGun" or
-			defName = "VGE_Gun_JavelinPod" or
-			defName = "VGE_Gun_AnticraftCaster"
+			defName="VGE_Gun_GaussGun" or
+			defName="VGE_Gun_JavelinPod" or
+			defName="VGE_Gun_AnticraftCaster"
 			]/verbs</xpath>
 	</Operation>
 
@@ -59,7 +51,7 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>
 			Defs/ThingDef[
-				defName = "VGE_GaussGun"
+				defName="VGE_GaussGun"
 			]/thingClass 
 		</xpath>
 		<value>
@@ -76,7 +68,7 @@
 		</value>
 	</Operation>
 
-    <Operation Class="CombatExtended.Compatibility.VGECompat.PatchOperationMakeVGEBarrelsCompatible">
+	<Operation Class="CombatExtended.Compatibility.VGECompat.PatchOperationMakeVGEBarrelsCompatible">
 		<turretDefName>VGE_GaussGun</turretDefName>
 		<turretGunDefName>VGE_Gun_GaussGun</turretGunDefName>
 	</Operation>
@@ -115,8 +107,7 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
-            <circularError>2</circularError>
+			<circularError>2</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>1.8</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
@@ -131,10 +122,7 @@
 	<!-- === JavelinPod === -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>
-			Defs/ThingDef[
-				defName = "VGE_JavelinPod"
-			]/thingClass 
+		<xpath>Defs/ThingDef[defName="VGE_JavelinPod"]/thingClass 
 		</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_JavelinPodCE</thingClass>
@@ -176,8 +164,7 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
-            <circularError>3</circularError>
+			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
@@ -207,12 +194,11 @@
 	<!-- === Anticraft Caster === -->
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName = "VGE_AnticraftCaster"]/thingClass</xpath>
+		<xpath>Defs/ThingDef[defName="VGE_AnticraftCaster"]/thingClass</xpath>
 		<value>
 			<thingClass>CombatExtended.Compatibility.VGECompat.Building_AnticraftCasterCE</thingClass>
 		</value>
 	</Operation>
-
 
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="VGE_AnticraftCaster"]</xpath>
@@ -249,8 +235,7 @@
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
 			</targetParams>
-
-            <circularError>3</circularError>
+			<circularError>3</circularError>
 			<hasStandardCommand>true</hasStandardCommand>
 			<warmupTime>3.6</warmupTime>
 			<recoilPattern>Mounted</recoilPattern>
@@ -295,7 +280,7 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/statBases </xpath>
 		<value>
-			<AimingAccuracy>2.5</AimingAccuracy>
+			<AimingAccuracy>2.6</AimingAccuracy>
 			<NightVisionEfficiency>1</NightVisionEfficiency>
 		</value>
 	</Operation>
@@ -313,7 +298,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/statBases/ShootingAccuracyTurret </xpath>
+		<xpath>Defs/ThingDef[defName="VGE_PointDefenseTurret"]/statBases/ShootingAccuracyTurret</xpath>
 		<value>
 			<ShootingAccuracyTurret>5</ShootingAccuracyTurret>
 		</value>
