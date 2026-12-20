@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<!-- ========== Hyperffid ========== -->
-	<!-- Replacing the tools with ToolCE makes CE's RaceAutoPatcher skip this animal, so the CE
-	     race extension and CE-scale natural armor stats are added manually here. Placeholder values. -->
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="Rimsenal_Hyperffid"]</xpath>
 		<value>

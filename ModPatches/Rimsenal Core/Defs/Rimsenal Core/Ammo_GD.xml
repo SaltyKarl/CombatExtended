@@ -159,7 +159,7 @@
 		<cookOffProjectile>Bullet_66Greydale_Sabot</cookOffProjectile>
 	</ThingDef>
 
-	<!-- Copied from CE 12 gauge buck for the Manticore scatter mode -->
+	<!-- 12 gauge buck for Manticore scatter mode -->
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="66GreydaleBase">
 		<defName>Ammo_66Greydale_Buck</defName>
 		<label>12 gauge GD (Buck)</label>

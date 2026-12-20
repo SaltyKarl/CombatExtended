@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<!-- ========== Hyperffid body ========== -->
-	<!-- CE natural armor only applies to body parts in the CoveredByNaturalArmor group. -->
+	<!-- Natural armor requires the CoveredByNaturalArmor group. -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/BodyDef[defName="Rimsenal_HyperffidBody"]/corePart/groups</xpath>
 		<nomatch Class="PatchOperationAdd">
