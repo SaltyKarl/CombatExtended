@@ -2,6 +2,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<AssemblyName>VGECompat</AssemblyName>
+		<!-- VGE reference embeds its own IgnoresAccessChecksToAttribute; Publicizer adds a local copy. -->
+		<NoWarn>$(NoWarn);0436</NoWarn>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 		<OutputPath>..\..\ModPatches\Vanilla Gravship Expanded - Chapter 1\Assemblies</OutputPath>
