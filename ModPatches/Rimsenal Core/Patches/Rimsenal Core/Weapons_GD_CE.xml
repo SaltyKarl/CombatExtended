@@ -621,6 +621,7 @@
 			Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]/verbs</xpath>
 	</Operation>
 
+	<!-- CompMultiRifle provided CompEquippable -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="GD_GrenadeLauncher" or defName="GD_MultiRifle"]/comps/li[compClass="Rimsenal.Core.CompMultiRifle"]</xpath>
 		<value>

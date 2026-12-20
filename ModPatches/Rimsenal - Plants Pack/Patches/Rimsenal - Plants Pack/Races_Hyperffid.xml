@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<!-- ========== Hyperffid ========== -->
+	<!-- ToolCE tools skip RaceAutoPatcher, so add CE race and armor stats manually. -->
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[defName="Rimsenal_Hyperffid"]</xpath>
 		<value>
