@@ -25,6 +25,7 @@
 		<li IfModActive="Ravvy.AMW">ModPatches/Advanced Mechanoid Warfare</li>
 		<li IfModActive="Sobb.AdvancedMechanoids">ModPatches/Advanced Mechanoids</li>
 		<li IfModActive="Mlie.AdvancedMortar">ModPatches/Advanced Mortar</li>
+		<li IfModActive="Agent.Armor">ModPatches/Agent Armor</li>
 		<li IfModActive="EV.all.tech.melee">ModPatches/All-Tech Melee</li>
 		<li IfModActive="sarg.alphaanimals">ModPatches/Alpha Animals</li>
 		<li IfModActive="sarg.alphabiomes">ModPatches/Alpha Biomes</li>
@@ -279,7 +280,6 @@
 		<li IfModActive="detvisor.glitterweaponry">ModPatches/Glitter Weaponry</li>
 		<li IfModActive="RooAndGloomy.DragonianRaceMod">ModPatches/Gloomy Dragonian Race</li>
 		<li IfModActive="Arquebus.StagzMerfolk">ModPatches/Goji's Fantasy Race Merren</li>
-		<li IfModActive="Sov.Goliann">ModPatches/Goliann Xenotype</li>
 		<li IfModActive="spoonshortage.gourimet">ModPatches/GouRIMet</li>
 		<li IfModActive="pphhyy.Gulden">ModPatches/Gulden Mod</li>
 		<li IfModActive="Monti.HalfDragons">ModPatches/Half Dragons</li>
@@ -298,7 +298,7 @@
 		<li IfModActive="odz.huscarlpowerarmor">ModPatches/Huscarl - Power Armor</li>
 		<li IfModActive="zal.hyena">ModPatches/Hyena (Continued)</li>
 		<li IfModActive="Ayameduki.HARIdhale">ModPatches/Idhale Race</li>
-		<li IfModActive="detvisor.impactweaponry">ModPatches/Impact Weaponry</li>
+		<li IfModActive="detvisor.impactweaponryreloaded">ModPatches/Impact Weaponry Reloaded</li>
 		<li IfModActive="ia.royalwarcasket.rw">ModPatches/Imperial Arsenal Royal Warcasket</li>
 		<li IfModActive="CAT.Imperial.Attires">ModPatches/Imperial Attires</li>
 		<li IfModActive="syrchalis.individuality">ModPatches/Individuality</li>

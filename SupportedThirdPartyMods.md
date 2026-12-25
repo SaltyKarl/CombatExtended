@@ -77,6 +77,7 @@ ADE Advanced Turrets    |
 ADE Advanced Turrets +  |
 Advanced Mortar (Continued) |
 Advanced Mechanoids |
+Agent Armor |
 All-Tech Melee |
 Alpha Animals |
 Alpha Biomes |
@@ -308,7 +309,6 @@ Glitter Tech	|
 Glitter Weaponry	|
 Gloomy Dragonian Race	|
 Goji's Fantasy Race: Merren	|
-Goliann Xenotype	|
 GouRIMet	|
 Gravship Captain Set    |
 GREG	|
@@ -341,7 +341,7 @@ Hunter Mechanoid |
 Huscarl - Power Armor   |
 Hyena (Continued) |
 Idhale Race	|
-Impact Weaponry	|
+Impact Weaponry - Reloaded	|
 Imperial Arsenal: Royal Warcasket 	|
 Imperial Attires 	|
 Individuality 	|

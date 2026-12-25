@@ -567,7 +567,7 @@ public abstract class ProjectileCE : ThingWithComps
 
         // import the effRange if weapon have any offset (e.g. the firing verb's EffectiveRange)
         float effRange = effectiveRange > 0f ? effectiveRange : verbProps.range;
-
+        
         this.shotAngle = shotAngle;
         this.shotHeight = shotHeight;
         this.shotRotation = shotRotation;
@@ -583,7 +583,7 @@ public abstract class ProjectileCE : ThingWithComps
 
         LaserGunDef defWeapon = equipmentDef as LaserGunDef;
         Vector3 muzzle = ray.GetPoint((defWeapon == null ? 0.9f : defWeapon.barrelLength));
-
+        
         // Stop at ground contact or effective range, whichever comes first.
         float travelDistance = effRange;
         bool groundHit = false;
@@ -1094,7 +1094,8 @@ public abstract class ProjectileCE : ThingWithComps
     }
     public virtual void InterceptProjectile(object interceptor, Vector3 shieldPosition, float shieldRadius, bool destroyCompletely = false)
     {
-        InterceptProjectile(interceptor, BlockerRegistry.GetExactPosition(OriginIV3.ToVector3(), ExactPosition, shieldPosition, shieldRadius * shieldRadius));
+        Vector3 intersectionPoint = CE_Utility.IntersectionPoint(OriginIV3.ToVector3(), ExactPosition, shieldPosition, shieldRadius) ?? ExactPosition;
+        InterceptProjectile(interceptor, intersectionPoint, destroyCompletely);
     }
 
     protected bool CheckIntercept(Thing interceptorThing, CompProjectileInterceptor interceptorComp, bool withDebug = false)
@@ -1106,7 +1107,7 @@ public abstract class ProjectileCE : ThingWithComps
 
         var newExactPos = ExactPosition;
 
-        if ((newExactPos - shieldPosition).sqrMagnitude > radiusSq)
+        if ((newExactPos - shieldPosition).sqrMagnitude > radiusSq && (LastPos - shieldPosition).sqrMagnitude > radiusSq)
         {
             return false;
         }
@@ -1125,23 +1126,21 @@ public abstract class ProjectileCE : ThingWithComps
         {
             return false;
         }
-        if (!interceptorComp.Props.interceptOutgoingProjectiles && (shieldPosition - LastPos).sqrMagnitude <= radius * radius)
-        {
-            return false;
-        }
-        // Don't normalize away the 3D component of the projectile position when checking for collisions
-        // between indirect fire projectiles and shields that protect against them
-        // (e.g. mortar shells targeting a high-shield).
-        if (CE_Utility.IntersectionPoint(
+
+        Vector3? intersection = CE_Utility.IntersectionPoint(
             LastPos,
             newExactPos,
             shieldPosition,
             radius,
-            out Vector3[] sect,
-            spherical: interceptorComp.Props.interceptAirProjectiles && def.projectile.flyOverhead
-        ))
+            // Don't normalize away the 3D component of the projectile position when checking for collisions
+            // between indirect fire projectiles and shields that protect against them
+            // (e.g. mortar shells targeting a high-shield).
+            spherical: interceptorComp.Props.interceptAirProjectiles && def.projectile.flyOverhead,
+            catchOutbound: interceptorComp.Props.interceptOutgoingProjectiles
+        );
+        if (intersection is Vector3 point)
         {
-            ExactPosition = newExactPos = sect.OrderBy(x => (OriginIV3.ToVector3() - x).sqrMagnitude).First();
+            ExactPosition = newExactPos = point;
             landed = true;
         }
         else
