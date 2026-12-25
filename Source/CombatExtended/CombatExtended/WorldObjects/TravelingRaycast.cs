@@ -25,6 +25,8 @@ public class TravelingRaycast : TravelingShell
         projectile.canTargetSelf = false;
         projectile.Position = sourceCell;
         projectile.SpawnSetup(map, false);
+        projectile.AccuracyFactor = 1f;
+        projectile.minCollisionDistance = 1f;
 
         if (pprops.isInstant)
         {
