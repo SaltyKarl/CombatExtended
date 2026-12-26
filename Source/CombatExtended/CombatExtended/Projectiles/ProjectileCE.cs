@@ -474,19 +474,35 @@ public abstract class ProjectileCE : ThingWithComps
     #endregion
 
     #region Raycast
-    private struct RaycastCollisionCandidate
+    private struct CollisionCandidate
     {
         public Thing thing;
         public float distance;
     }
 
-    private static readonly List<RaycastCollisionCandidate> raycastCollisionCandidates = new List<RaycastCollisionCandidate>();
-    private static readonly List<RaycastCollisionCandidate> raycastSnapshotPawnCandidates = new List<RaycastCollisionCandidate>();
-    private static readonly Comparison<RaycastCollisionCandidate> RaycastCandidateComparison = CompareRaycastCandidateDistance;
+    private static readonly List<CollisionCandidate> collisionCandidates = new List<CollisionCandidate>();
+    private static readonly List<CollisionCandidate> snapshotPawnCandidates = new List<CollisionCandidate>();
+    private static readonly Comparison<CollisionCandidate> collisionCandidateComparison = CompareCollisionCandidateDistance;
 
-    private static int CompareRaycastCandidateDistance(RaycastCollisionCandidate a, RaycastCollisionCandidate b)
+    private static int CompareCollisionCandidateDistance(CollisionCandidate a, CollisionCandidate b)
     {
         return a.distance.CompareTo(b.distance);
+    }
+
+    /// <summary>
+    /// Whether an instant beam travelling at <paramref name="beamHeight"/> strikes the given thing.
+    /// Beams only interact with the vertical span a thing actually occupies, so a beam travelling over
+    /// a low wall or an open door leaves them untouched.
+    /// </summary>
+    private static bool CanCollideWithHeight(Thing thing, float beamHeight)
+    {
+        if (thing == null)
+        {
+            return false;
+        }
+
+        var vertical = new CollisionVertical(thing);
+        return beamHeight <= vertical.Max;
     }
 
     /// <summary>
@@ -516,7 +532,7 @@ public abstract class ProjectileCE : ThingWithComps
         MoteMakerCE.ThrowText(plant.Position.ToVector3Shifted(), plant.Map, chance.ToString());
     }
 
-    private bool IsRaycastCollisionCandidate(Thing thing)
+    private bool IsCollisionCandidate(Thing thing)
     {
         if (thing == null || thing == this || thing is ProjectileCE)
         {
@@ -598,8 +614,8 @@ public abstract class ProjectileCE : ThingWithComps
         }
         Vector3 destination = ray.GetPoint(travelDistance);
 
-        raycastCollisionCandidates.Clear();
-        raycastSnapshotPawnCandidates.Clear();
+        collisionCandidates.Clear();
+        snapshotPawnCandidates.Clear();
         int snapshotPawnIndex = 0;
         float segmentMinX = Mathf.Min(origin3.x, destination.x);
         float segmentMaxX = Mathf.Max(origin3.x, destination.x);
@@ -610,7 +626,7 @@ public abstract class ProjectileCE : ThingWithComps
         // spawned pawn whose DrawPos hitbox intersects the beam at fire time.
         foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
         {
-            if (!IsRaycastCollisionCandidate(pawn))
+            if (!IsCollisionCandidate(pawn))
             {
                 continue;
             }
@@ -628,23 +644,23 @@ public abstract class ProjectileCE : ThingWithComps
             }
 
             var bounds = CE_Utility.GetBoundsFor(pawn);
-            if (!bounds.IntersectRay(ray, out float hitDistance))
+            if (!bounds.IntersectRay(ray, out float dist))
             {
                 continue;
             }
-            if (hitDistance < 0f)
+            if (dist < 0f)
             {
-                hitDistance = 0f;
+                dist = 0f;
             }
-            if (hitDistance > travelDistance)
+            if (dist > travelDistance)
             {
                 continue;
             }
-            raycastSnapshotPawnCandidates.Add(new RaycastCollisionCandidate { thing = pawn, distance = hitDistance });
+            snapshotPawnCandidates.Add(new CollisionCandidate { thing = pawn, distance = dist });
         }
-        if (raycastSnapshotPawnCandidates.Count > 1)
+        if (snapshotPawnCandidates.Count > 1)
         {
-            raycastSnapshotPawnCandidates.Sort(RaycastCandidateComparison);
+            snapshotPawnCandidates.Sort(collisionCandidateComparison);
         }
 
         // Walk every cell along the ray exactly once, in increasing distance order (Amanatides & Woo DDA).
@@ -677,7 +693,7 @@ public abstract class ProjectileCE : ThingWithComps
         {
             float exitDistance = Mathf.Min(travelDistance, Mathf.Min(tMaxX, tMaxZ));
             var cell = new IntVec3(cellX, 0, cellZ);
-            raycastCollisionCandidates.Clear();
+            collisionCandidates.Clear();
 
             if (!cell.InBounds(map))
             {
@@ -692,8 +708,8 @@ public abstract class ProjectileCE : ThingWithComps
                     muzzle.y = destination.y;
                 }
 
-                raycastCollisionCandidates.Clear();
-                raycastSnapshotPawnCandidates.Clear();
+                collisionCandidates.Clear();
+                snapshotPawnCandidates.Clear();
                 if (lbce != null)
                 {
                     lbce.SpawnBeam(muzzle, destination);
@@ -709,20 +725,20 @@ public abstract class ProjectileCE : ThingWithComps
 
             foreach (Thing thing in map.thingGrid.ThingsListAtFast(cell))
             {
-                if (thing is Pawn || !IsRaycastCollisionCandidate(thing))
+                if (thing is Pawn || !IsCollisionCandidate(thing))
                 {
                     continue;
                 }
                 var bounds = CE_Utility.GetBoundsFor(thing);
-                if (!bounds.IntersectRay(ray, out float hitDistance))
+                if (!bounds.IntersectRay(ray, out float dist))
                 {
                     continue;
                 }
-                if (hitDistance < 0f)
+                if (dist < 0f)
                 {
-                    hitDistance = 0f;
+                    dist = 0f;
                 }
-                if (hitDistance > travelDistance)
+                if (dist > travelDistance)
                 {
                     continue;
                 }
@@ -731,34 +747,37 @@ public abstract class ProjectileCE : ThingWithComps
                 // again in every cell. Other non-pawn things may have bounds overhanging a
                 // single registered cell, so preserve their old cell-visit behavior.
                 if ((thing is Building || thing is Plant)
-                    && (hitDistance < entryDistance - 0.001f || hitDistance > exitDistance + 0.001f))
+                    && (dist < entryDistance - 0.001f || dist > exitDistance + 0.001f))
                 {
                     continue;
                 }
-                raycastCollisionCandidates.Add(new RaycastCollisionCandidate { thing = thing, distance = hitDistance });
+                collisionCandidates.Add(new CollisionCandidate { thing = thing, distance = dist });
             }
 
-            while (snapshotPawnIndex < raycastSnapshotPawnCandidates.Count
-                && raycastSnapshotPawnCandidates[snapshotPawnIndex].distance <= exitDistance + 0.001f)
+            while (snapshotPawnIndex < snapshotPawnCandidates.Count
+                && snapshotPawnCandidates[snapshotPawnIndex].distance <= exitDistance + 0.001f)
             {
-                raycastCollisionCandidates.Add(raycastSnapshotPawnCandidates[snapshotPawnIndex]);
+                collisionCandidates.Add(snapshotPawnCandidates[snapshotPawnIndex]);
                 snapshotPawnIndex++;
             }
 
-            if (raycastCollisionCandidates.Count > 0)
+            if (collisionCandidates.Count > 0)
             {
-                if (raycastCollisionCandidates.Count > 1)
+                if (collisionCandidates.Count > 1)
                 {
-                    raycastCollisionCandidates.Sort(RaycastCandidateComparison);
+                    collisionCandidates.Sort(collisionCandidateComparison);
                 }
-                for (int i = 0; i < raycastCollisionCandidates.Count; i++)
+                for (int i = 0; i < collisionCandidates.Count; i++)
                 {
-                    var candidate = raycastCollisionCandidates[i];
+                    var candidate = collisionCandidates[i];
                     Thing thing = candidate.thing;
-                    float hitDistance = candidate.distance;
+                    float dist = candidate.distance;
+                    Vector3 point = ray.GetPoint(dist);
 
                     if (thing is Plant plant)
                     {
+                        // Trees and bushes keep their random chance of stopping a beam, the same
+                        // way they can stop a travelling projectile.
                         float chance = PlantCollisionChance(plant);
                         ShowPlantCollisionChanceDebug(plant, chance);
                         if (!Rand.ChanceSeeded(chance, thing.HashOffsetTicks()))
@@ -766,25 +785,23 @@ public abstract class ProjectileCE : ThingWithComps
                             continue;
                         }
                     }
-                    else if (thing is Building)
+                    else if (!(thing is Pawn) && !CanCollideWithHeight(thing, point.y))
                     {
-                        float chance = thing.def.fillPercent;
-                        if (!Rand.ChanceSeeded(chance, thing.HashOffsetTicks()))
-                        {
-                            continue;
-                        }
+                        // Buildings and other world things are only struck when the beam travels
+                        // through the vertical span they actually occupy, so a beam fired over a
+                        // low wall or an open door leaves them untouched.
+                        continue;
                     }
 
                     if (pprops.damageFalloff && lbce != null)
                     {
-                        float damageDistance = Mathf.Max(1f, hitDistance);
+                        float damageDistance = Mathf.Max(1f, dist);
                         float spreadArea = (damageDistance * spreadRadius + aperatureSize) * (damageDistance * spreadRadius + aperatureSize) * 3.14159f;
                         lbce.DamageModifier = 1 / (magicLaserDamageConstant * spreadArea);
                     }
 
-                    Vector3 hitPoint = ray.GetPoint(hitDistance);
-                    ExactPosition = hitPoint;
-                    destination = hitPoint;
+                    ExactPosition = point;
+                    destination = point;
                     landed = true;
                     Position = ExactPosition.ToIntVec3();
 
@@ -793,8 +810,8 @@ public abstract class ProjectileCE : ThingWithComps
                         muzzle.y = destination.y;
                     }
 
-                    raycastCollisionCandidates.Clear();
-                    raycastSnapshotPawnCandidates.Clear();
+                    collisionCandidates.Clear();
+                    snapshotPawnCandidates.Clear();
                     if (lbce != null)
                     {
                         lbce.SpawnBeam(muzzle, destination);
@@ -852,8 +869,8 @@ public abstract class ProjectileCE : ThingWithComps
             }
         }
 
-        raycastCollisionCandidates.Clear();
-        raycastSnapshotPawnCandidates.Clear();
+        collisionCandidates.Clear();
+        snapshotPawnCandidates.Clear();
         ExactPosition = destination;
         Position = ExactPosition.ToIntVec3();
         if (groundHit)
